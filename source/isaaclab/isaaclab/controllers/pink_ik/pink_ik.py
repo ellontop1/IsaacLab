@@ -149,16 +149,37 @@ class PinkIKController:
             raise ValueError("pink_joint_names should not be None")
         if isaac_lab_joint_names is None:
             raise ValueError("isaac_lab_joint_names should not be None")
-
-        # Create reordering arrays for all joints
+ 
+         # Create reordering arrays for all joints
+        # isaac_lab_to_pink_ordering: maps Isaac Lab indices to Pink indices.
+        # This requires every Pink joint to be in Isaac Lab (which is true, as Pinocchio loads a subset or full set of URDF joints).
         self.isaac_lab_to_pink_ordering = np.array(
-            [isaac_lab_joint_names.index(pink_joint) for pink_joint in pink_joint_names]
-        )
+             [isaac_lab_joint_names.index(pink_joint) for pink_joint in pink_joint_names]
+         )
+
+        # pink_to_isaac_lab_ordering: maps Pink indices to Isaac Lab indices.
+        # This iterates over ALL Isaac Lab joints. If Isaac Lab has joints not in Pink (e.g. fixed joints in URDF but not in USD),
+        # this would fail. Since this specific mapping is unused in the compute loop, we can construct it safely or skip it.
+        # We handle missing joints by skipping them, but note that the resulting array indices might not match 1-to-1 with Isaac Lab indices
+        # if used for direct mapping.
+        # For now, we only include joints that exist in both to avoid crashes.
         self.pink_to_isaac_lab_ordering = np.array(
-            [pink_joint_names.index(isaac_lab_joint) for isaac_lab_joint in isaac_lab_joint_names]
-        )
-        # Create reordering arrays for controlled joints only
+            [
+                pink_joint_names.index(isaac_lab_joint)                for isaac_lab_joint in isaac_lab_joint_names
+                if isaac_lab_joint in pink_joint_names
+            ]
+         )
+         # Create reordering arrays for controlled joints only
         pink_controlled_joint_names = self.pink_configuration.controlled_joint_names_pinocchio_order
+        # # Create reordering arrays for all joints
+        # self.isaac_lab_to_pink_ordering = np.array(
+        #     [isaac_lab_joint_names.index(pink_joint) for pink_joint in pink_joint_names]
+        # )
+        # self.pink_to_isaac_lab_ordering = np.array(
+        #     [pink_joint_names.index(isaac_lab_joint) for isaac_lab_joint in isaac_lab_joint_names]
+        # )
+        # # Create reordering arrays for controlled joints only
+        # pink_controlled_joint_names = self.pink_configuration.controlled_joint_names_pinocchio_order
         isaac_lab_controlled_joint_names = self.cfg.joint_names
 
         if pink_controlled_joint_names is None:
