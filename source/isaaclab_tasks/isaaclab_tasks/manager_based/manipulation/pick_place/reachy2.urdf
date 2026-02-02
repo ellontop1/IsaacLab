@@ -7,12 +7,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="world_to_base" type="revolute">
+  <joint name="world_to_base" type="fixed">
     <parent link="world" />
     <child link="base_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="0 0 1" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="base_link">
     <inertial>
@@ -28,12 +26,10 @@
       <inertia ixx="0.00275625" ixy="0" ixz="0" iyy="0.00142917" iyz="0" izz="0.00142917" />
     </inertial>
   </link>
-  <joint name="right_wheel" type="revolute">
+  <joint name="right_wheel" type="fixed">
     <parent link="base_link" />
     <child link="drivewhl1_link" />
     <origin xyz="0.099 -0.171473 0.105" rpy="0 0 0" />
-    <axis xyz="0 1 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="drivewhl2_link">
     <inertial>
@@ -42,12 +38,10 @@
       <inertia ixx="0.00275625" ixy="0" ixz="0" iyy="0.00142917" iyz="0" izz="0.00142917" />
     </inertial>
   </link>
-  <joint name="left_wheel" type="revolute">
+  <joint name="left_wheel" type="fixed">
     <parent link="base_link" />
     <child link="drivewhl2_link" />
     <origin xyz="0.099 0.171473 0.105" rpy="0 0 0" />
-    <axis xyz="0 1 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="drivewhl3_link">
     <inertial>
@@ -56,12 +50,10 @@
       <inertia ixx="0.00275625" ixy="0" ixz="0" iyy="0.00142917" iyz="0" izz="0.00142917" />
     </inertial>
   </link>
-  <joint name="back_wheel" type="revolute">
+  <joint name="back_wheel" type="fixed">
     <parent link="base_link" />
     <child link="drivewhl3_link" />
     <origin xyz="-0.198 0 0.105" rpy="0 0 0" />
-    <axis xyz="0 1 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="lidar_link">
     <inertial>
@@ -70,12 +62,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="lidar_link_fixed" type="revolute">
+  <joint name="lidar_link_fixed" type="fixed">
     <parent link="base_link" />
     <child link="lidar_link" />
     <origin xyz="0.184 0 0.25" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="back_bar_base">
     <inertial>
@@ -84,12 +74,10 @@
       <inertia ixx="0.0002024" ixy="0" ixz="0" iyy="0.0002024" iyz="0" izz="0.0002024" />
     </inertial>
   </link>
-  <joint name="back_bar_base_fixed" type="revolute">
+  <joint name="back_bar_base_fixed" type="fixed">
     <parent link="base_link" />
     <child link="back_bar_base" />
     <origin xyz="-0.09 0 0.241" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="back_bar_inner">
     <inertial>
@@ -112,12 +100,10 @@
       <inertia ixx="0.0741454" ixy="0" ixz="0" iyy="0.0547883" iyz="0" izz="0.0445377" />
     </inertial>
   </link>
-  <joint name="torso_fixed" type="revolute">
+  <joint name="torso_fixed" type="fixed">
     <parent link="back_bar_inner" />
     <child link="torso" />
     <origin xyz="0.08 0 0.72" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="left_bar_inner">
     <inertial>
@@ -182,12 +168,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="neck_base_link_fixed" type="revolute">
+  <joint name="neck_base_link_fixed" type="fixed">
     <parent link="torso" />
     <child link="neck_base_link" />
     <origin xyz="0 0 0.115" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="neck_dummy_link1">
     <inertial>
@@ -238,12 +222,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="neck_ball_link_fixed" type="revolute">
+  <joint name="neck_ball_link_fixed" type="fixed">
     <parent link="neck_link" />
     <child link="neck_ball_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="neck_out_link">
     <inertial>
@@ -252,12 +234,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="neck_out_link_fixed" type="revolute">
+  <joint name="neck_out_link_fixed" type="fixed">
     <parent link="neck_ball_link" />
     <child link="neck_out_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="head">
     <inertial>
@@ -266,12 +246,10 @@
       <inertia ixx="0.000897058" ixy="0" ixz="0" iyy="0.000850732" iyz="0" izz="0.00063132" />
     </inertial>
   </link>
-  <joint name="head_fixed" type="revolute">
+  <joint name="head_fixed" type="fixed">
     <parent link="neck_out_link" />
     <child link="head" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="head_base">
     <inertial>
@@ -280,12 +258,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="head_base_fixed" type="revolute">
+  <joint name="head_base_fixed" type="fixed">
     <parent link="head" />
     <child link="head_base" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="head_tip">
     <inertial>
@@ -294,12 +270,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="head_tip_fixed" type="revolute">
+  <joint name="head_tip_fixed" type="fixed">
     <parent link="head" />
     <child link="head_tip" />
     <origin xyz="0.05643 0 0.062" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="antenna_left_link">
     <inertial>
@@ -336,12 +310,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="left_camera_fixed" type="revolute">
+  <joint name="left_camera_fixed" type="fixed">
     <parent link="head" />
     <child link="left_camera" />
     <origin xyz="0.03531 0.0325 0.062" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="left_camera_optical">
     <inertial>
@@ -350,12 +322,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="left_camera_optical_fixed" type="revolute">
+  <joint name="left_camera_optical_fixed" type="fixed">
     <parent link="left_camera" />
     <child link="left_camera_optical" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="right_camera">
     <inertial>
@@ -364,12 +334,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="right_camera_fixed" type="revolute">
+  <joint name="right_camera_fixed" type="fixed">
     <parent link="head" />
     <child link="right_camera" />
     <origin xyz="0.03531 -0.0325 0.062" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="right_camera_optical">
     <inertial>
@@ -378,12 +346,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="right_camera_optical_fixed" type="revolute">
+  <joint name="right_camera_optical_fixed" type="fixed">
     <parent link="right_camera" />
     <child link="right_camera_optical" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="tof_camera">
     <inertial>
@@ -392,12 +358,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="tof_camera_fixed" type="revolute">
+  <joint name="tof_camera_fixed" type="fixed">
     <parent link="head" />
     <child link="tof_camera" />
     <origin xyz="0.05643 0 0.061954" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="tof_camera_optical">
     <inertial>
@@ -406,12 +370,10 @@
       <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
     </inertial>
   </link>
-  <joint name="tof_camera_optical_fixed" type="revolute">
+  <joint name="tof_camera_optical_fixed" type="fixed">
     <parent link="tof_camera" />
     <child link="tof_camera_optical" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_shoulder_base_link">
     <inertial>
@@ -420,12 +382,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_shoulder_base_link_fixed" type="revolute">
+  <joint name="r_shoulder_base_link_fixed" type="fixed">
     <parent link="torso" />
     <child link="r_shoulder_base_link" />
     <origin xyz="0 -0.2 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_shoulder_dummy_link1">
     <inertial>
@@ -434,12 +394,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_shoulder_dummy_link1_fixed" type="revolute">
+  <joint name="r_shoulder_dummy_link1_fixed" type="fixed">
     <parent link="r_shoulder_base_link" />
     <child link="r_shoulder_dummy_link1" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_shoulder_dummy_link2">
     <inertial>
@@ -448,12 +406,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_shoulder_dummy_link2_fixed" type="revolute">
+  <joint name="r_shoulder_dummy_link2_fixed" type="fixed">
     <parent link="r_shoulder_dummy_link1" />
     <child link="r_shoulder_dummy_link2" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_shoulder_first_link">
     <inertial>
@@ -490,12 +446,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_shoulder_fix_link_fixed" type="revolute">
+  <joint name="r_shoulder_fix_link_fixed" type="fixed">
     <parent link="r_shoulder_ball_link" />
     <child link="r_shoulder_fix_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_elbow_arm_link">
     <inertial>
@@ -504,12 +458,10 @@
       <inertia ixx="0.00786631" ixy="0" ixz="0" iyy="0.00700087" iyz="0" izz="0.00182283" />
     </inertial>
   </link>
-  <joint name="r_elbow_arm_link_fixed" type="revolute">
+  <joint name="r_elbow_arm_link_fixed" type="fixed">
     <parent link="r_shoulder_fix_link" />
     <child link="r_elbow_arm_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_elbow_base_link">
     <inertial>
@@ -518,12 +470,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_elbow_base_link_fixed" type="revolute">
+  <joint name="r_elbow_base_link_fixed" type="fixed">
     <parent link="r_elbow_arm_link" />
     <child link="r_elbow_base_link" />
     <origin xyz="0 0 0.28" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_elbow_dummy_link1">
     <inertial>
@@ -532,12 +482,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_elbow_dummy_link1_fixed" type="revolute">
+  <joint name="r_elbow_dummy_link1_fixed" type="fixed">
     <parent link="r_elbow_base_link" />
     <child link="r_elbow_dummy_link1" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_elbow_dummy_link2">
     <inertial>
@@ -546,12 +494,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_elbow_dummy_link2_fixed" type="revolute">
+  <joint name="r_elbow_dummy_link2_fixed" type="fixed">
     <parent link="r_elbow_dummy_link1" />
     <child link="r_elbow_dummy_link2" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_elbow_first_link">
     <inertial>
@@ -588,12 +534,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_elbow_fix_link_fixed" type="revolute">
+  <joint name="r_elbow_fix_link_fixed" type="fixed">
     <parent link="r_elbow_ball_link" />
     <child link="r_elbow_fix_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_elbow_forearm_link">
     <inertial>
@@ -602,12 +546,10 @@
       <inertia ixx="0.00445918" ixy="0" ixz="0" iyy="0.00428633" iyz="0" izz="0.00047192" />
     </inertial>
   </link>
-  <joint name="r_elbow_forearm_link_fixed" type="revolute">
+  <joint name="r_elbow_forearm_link_fixed" type="fixed">
     <parent link="r_elbow_fix_link" />
     <child link="r_elbow_forearm_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_wrist_base_link">
     <inertial>
@@ -616,12 +558,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_wrist_base_link_fixed" type="revolute">
+  <joint name="r_wrist_base_link_fixed" type="fixed">
     <parent link="r_elbow_forearm_link" />
     <child link="r_wrist_base_link" />
     <origin xyz="0 0 0.28" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_wrist_dummy_link1">
     <inertial>
@@ -672,12 +612,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_wrist_ball_link_fixed" type="revolute">
+  <joint name="r_wrist_ball_link_fixed" type="fixed">
     <parent link="r_wrist_link" />
     <child link="r_wrist_ball_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_wrist_out_link">
     <inertial>
@@ -686,12 +624,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_wrist_out_link_fixed" type="revolute">
+  <joint name="r_wrist_out_link_fixed" type="fixed">
     <parent link="r_wrist_ball_link" />
     <child link="r_wrist_out_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_hand_palm_link">
     <inertial>
@@ -700,12 +636,10 @@
       <inertia ixx="0.00024601" ixy="0" ixz="0" iyy="0.000226526" iyz="0" izz="0.000148634" />
     </inertial>
   </link>
-  <joint name="r_hand_palm_link_fixed" type="revolute">
+  <joint name="r_hand_palm_link_fixed" type="fixed">
     <parent link="r_wrist_out_link" />
     <child link="r_hand_palm_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_hand_virtual_gripper_link">
     <inertial>
@@ -762,6 +696,7 @@
     <origin xyz="-0.010196 -0.03792 0.070028" rpy="0 0 0" />
     <axis xyz="1 0 0" />
     <limit lower="-0.51" upper="0.554" effort="100" velocity="10" />
+    <mimic joint="r_hand_finger_proximal" multiplier="1" offset="0" />
   </joint>
   <link name="r_hand_distal_mimic_link">
     <inertial>
@@ -776,6 +711,7 @@
     <origin xyz="0 0 0.049997" rpy="0 0 0" />
     <axis xyz="1 0 0" />
     <limit lower="-0.51" upper="0.554" effort="100" velocity="10" />
+    <mimic joint="r_hand_finger_distal" multiplier="1" offset="0" />
   </joint>
   <link name="r_arm_tip">
     <inertial>
@@ -784,12 +720,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_arm_tip_fixed" type="revolute">
+  <joint name="r_arm_tip_fixed" type="fixed">
     <parent link="r_hand_palm_link" />
     <child link="r_arm_tip" />
     <origin xyz="0 0 0.1" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="r_arm_tip_bottom">
     <inertial>
@@ -798,12 +732,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="r_arm_tip_bottom_fixed" type="revolute">
+  <joint name="r_arm_tip_bottom_fixed" type="fixed">
     <parent link="r_hand_palm_link" />
     <child link="r_arm_tip_bottom" />
     <origin xyz="-0.028 0 0.14432" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_shoulder_base_link">
     <inertial>
@@ -812,12 +744,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_shoulder_base_link_fixed" type="revolute">
+  <joint name="l_shoulder_base_link_fixed" type="fixed">
     <parent link="torso" />
     <child link="l_shoulder_base_link" />
     <origin xyz="0 0.2 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_shoulder_dummy_link1">
     <inertial>
@@ -826,12 +756,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_shoulder_dummy_link1_fixed" type="revolute">
+  <joint name="l_shoulder_dummy_link1_fixed" type="fixed">
     <parent link="l_shoulder_base_link" />
     <child link="l_shoulder_dummy_link1" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_shoulder_dummy_link2">
     <inertial>
@@ -840,12 +768,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_shoulder_dummy_link2_fixed" type="revolute">
+  <joint name="l_shoulder_dummy_link2_fixed" type="fixed">
     <parent link="l_shoulder_dummy_link1" />
     <child link="l_shoulder_dummy_link2" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_shoulder_first_link">
     <inertial>
@@ -882,12 +808,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_shoulder_fix_link_fixed" type="revolute">
+  <joint name="l_shoulder_fix_link_fixed" type="fixed">
     <parent link="l_shoulder_ball_link" />
     <child link="l_shoulder_fix_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_elbow_arm_link">
     <inertial>
@@ -896,12 +820,10 @@
       <inertia ixx="0.00786631" ixy="0" ixz="0" iyy="0.00700087" iyz="0" izz="0.00182283" />
     </inertial>
   </link>
-  <joint name="l_elbow_arm_link_fixed" type="revolute">
+  <joint name="l_elbow_arm_link_fixed" type="fixed">
     <parent link="l_shoulder_fix_link" />
     <child link="l_elbow_arm_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_elbow_base_link">
     <inertial>
@@ -910,12 +832,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_elbow_base_link_fixed" type="revolute">
+  <joint name="l_elbow_base_link_fixed" type="fixed">
     <parent link="l_elbow_arm_link" />
     <child link="l_elbow_base_link" />
     <origin xyz="0 0 0.28" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_elbow_dummy_link1">
     <inertial>
@@ -924,12 +844,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_elbow_dummy_link1_fixed" type="revolute">
+  <joint name="l_elbow_dummy_link1_fixed" type="fixed">
     <parent link="l_elbow_base_link" />
     <child link="l_elbow_dummy_link1" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_elbow_dummy_link2">
     <inertial>
@@ -938,12 +856,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_elbow_dummy_link2_fixed" type="revolute">
+  <joint name="l_elbow_dummy_link2_fixed" type="fixed">
     <parent link="l_elbow_dummy_link1" />
     <child link="l_elbow_dummy_link2" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_elbow_first_link">
     <inertial>
@@ -980,12 +896,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_elbow_fix_link_fixed" type="revolute">
+  <joint name="l_elbow_fix_link_fixed" type="fixed">
     <parent link="l_elbow_ball_link" />
     <child link="l_elbow_fix_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_elbow_forearm_link">
     <inertial>
@@ -994,12 +908,10 @@
       <inertia ixx="0.00445918" ixy="0" ixz="0" iyy="0.00428633" iyz="0" izz="0.00047192" />
     </inertial>
   </link>
-  <joint name="l_elbow_forearm_link_fixed" type="revolute">
+  <joint name="l_elbow_forearm_link_fixed" type="fixed">
     <parent link="l_elbow_fix_link" />
     <child link="l_elbow_forearm_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_wrist_base_link">
     <inertial>
@@ -1008,12 +920,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_wrist_base_link_fixed" type="revolute">
+  <joint name="l_wrist_base_link_fixed" type="fixed">
     <parent link="l_elbow_forearm_link" />
     <child link="l_wrist_base_link" />
     <origin xyz="0 0 0.28" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_wrist_dummy_link1">
     <inertial>
@@ -1064,12 +974,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_wrist_ball_link_fixed" type="revolute">
+  <joint name="l_wrist_ball_link_fixed" type="fixed">
     <parent link="l_wrist_link" />
     <child link="l_wrist_ball_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_wrist_out_link">
     <inertial>
@@ -1078,12 +986,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_wrist_out_link_fixed" type="revolute">
+  <joint name="l_wrist_out_link_fixed" type="fixed">
     <parent link="l_wrist_ball_link" />
     <child link="l_wrist_out_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_hand_palm_link">
     <inertial>
@@ -1092,12 +998,10 @@
       <inertia ixx="0.00024601" ixy="0" ixz="0" iyy="0.000226526" iyz="0" izz="0.000148634" />
     </inertial>
   </link>
-  <joint name="l_hand_palm_link_fixed" type="revolute">
+  <joint name="l_hand_palm_link_fixed" type="fixed">
     <parent link="l_wrist_out_link" />
     <child link="l_hand_palm_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_hand_virtual_gripper_link">
     <inertial>
@@ -1154,6 +1058,7 @@
     <origin xyz="-0.010196 -0.03792 0.070028" rpy="0 0 0" />
     <axis xyz="1 0 0" />
     <limit lower="-0.51" upper="0.554" effort="100" velocity="10" />
+    <mimic joint="l_hand_finger_proximal" multiplier="1" offset="0" />
   </joint>
   <link name="l_hand_distal_mimic_link">
     <inertial>
@@ -1168,6 +1073,7 @@
     <origin xyz="0 0 0.049997" rpy="0 0 0" />
     <axis xyz="1 0 0" />
     <limit lower="-0.51" upper="0.554" effort="100" velocity="10" />
+    <mimic joint="l_hand_finger_distal" multiplier="1" offset="0" />
   </joint>
   <link name="l_arm_tip">
     <inertial>
@@ -1176,12 +1082,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_arm_tip_fixed" type="revolute">
+  <joint name="l_arm_tip_fixed" type="fixed">
     <parent link="l_hand_palm_link" />
     <child link="l_arm_tip" />
     <origin xyz="0 0 0.1" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="l_arm_tip_bottom">
     <inertial>
@@ -1190,12 +1094,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="l_arm_tip_bottom_fixed" type="revolute">
+  <joint name="l_arm_tip_bottom_fixed" type="fixed">
     <parent link="l_hand_palm_link" />
     <child link="l_arm_tip_bottom" />
     <origin xyz="-0.028 0 0.14432" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="depth_cam_l_optical">
     <inertial>
@@ -1204,12 +1106,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="depth_cam_l_optical_fixed" type="revolute">
+  <joint name="depth_cam_l_optical_fixed" type="fixed">
     <parent link="torso" />
     <child link="depth_cam_l_optical" />
     <origin xyz="0.058 0.025 -0.03" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="depth_cam_l_frame">
     <inertial>
@@ -1218,12 +1118,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="depth_cam_l_frame_fixed" type="revolute">
+  <joint name="depth_cam_l_frame_fixed" type="fixed">
     <parent link="torso" />
     <child link="depth_cam_l_frame" />
     <origin xyz="0.058 0.025 -0.03" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="depth_cam_rgb_optical">
     <inertial>
@@ -1232,12 +1130,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="depth_cam_rgb_optical_fixed" type="revolute">
+  <joint name="depth_cam_rgb_optical_fixed" type="fixed">
     <parent link="torso" />
     <child link="depth_cam_rgb_optical" />
     <origin xyz="0.058 0.0155 -0.03" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="depth_cam_rgb_frame">
     <inertial>
@@ -1246,12 +1142,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="depth_cam_rgb_frame_fixed" type="revolute">
+  <joint name="depth_cam_rgb_frame_fixed" type="fixed">
     <parent link="torso" />
     <child link="depth_cam_rgb_frame" />
     <origin xyz="0.058 0.0155 -0.03" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="depth_cam_r_optical">
     <inertial>
@@ -1260,12 +1154,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="depth_cam_r_optical_fixed" type="revolute">
+  <joint name="depth_cam_r_optical_fixed" type="fixed">
     <parent link="torso" />
     <child link="depth_cam_r_optical" />
     <origin xyz="0.058 -0.025 -0.03" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="depth_cam_r_frame">
     <inertial>
@@ -1274,12 +1166,10 @@
       <inertia ixx="1.02e-06" ixy="0" ixz="0" iyy="9.9e-07" iyz="0" izz="9.9e-07" />
     </inertial>
   </link>
-  <joint name="depth_cam_r_frame_fixed" type="revolute">
+  <joint name="depth_cam_r_frame_fixed" type="fixed">
     <parent link="torso" />
     <child link="depth_cam_r_frame" />
     <origin xyz="0.058 -0.025 -0.03" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="left_bar_anchor">
     <inertial>
@@ -1288,12 +1178,10 @@
       <inertia ixx="0.00026385" ixy="0" ixz="0" iyy="0.00026385" iyz="0" izz="0.00026385" />
     </inertial>
   </link>
-  <joint name="left_bar_anchor_fixed" type="revolute">
+  <joint name="left_bar_anchor_fixed" type="fixed">
     <parent link="base_link" />
     <child link="left_bar_anchor" />
     <origin xyz="0.084 0.066 0.241" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
   <link name="right_bar_anchor">
     <inertial>
@@ -1302,11 +1190,9 @@
       <inertia ixx="0.00026385" ixy="0" ixz="0" iyy="0.00026385" iyz="0" izz="0.00026385" />
     </inertial>
   </link>
-  <joint name="right_bar_anchor_fixed" type="revolute">
+  <joint name="right_bar_anchor_fixed" type="fixed">
     <parent link="base_link" />
     <child link="right_bar_anchor" />
     <origin xyz="0.084 -0.066 0.241" rpy="0 0 0" />
-    <axis xyz="1 0 0" />
-    <limit lower="0.0" upper="0.0" effort="0.01" velocity="0.01" />
   </joint>
 </robot>

@@ -150,7 +150,7 @@ class PinkIKController:
         if isaac_lab_joint_names is None:
             raise ValueError("isaac_lab_joint_names should not be None")
  
-         # Create reordering arrays for all joints
+        # Create reordering arrays for all joints
         # isaac_lab_to_pink_ordering: maps Isaac Lab indices to Pink indices.
         # This requires every Pink joint to be in Isaac Lab (which is true, as Pinocchio loads a subset or full set of URDF joints).
         self.isaac_lab_to_pink_ordering = np.array(

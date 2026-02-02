@@ -1,0 +1,17 @@
+diff a/source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py b/source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py	(rejected hunks)
+@@ -62,7 +62,14 @@ class PinkKinematicsConfiguration(Configuration):
+         self.full_q = self.robot_wrapper.q0
+ 
+         # import pdb; pdb.set_trace()
+-        self._all_joint_names = self.full_model.names.tolist()[1:]
++        # Filter out fixed joints (nq == 0) from the joint names list.
++        # This ensures that _all_joint_names corresponds to the joints that have degrees of freedom
++        # and matches the expectations of the update() method regarding q vector length (assuming 1-DOF joints).
++        self._all_joint_names = []
++        for i in range(1, len(self.full_model.names)):
++            if self.full_model.joints[i].nq > 0:
++                self._all_joint_names.append(self.full_model.names[i])
++
+         # controlled_joint_indices: indices in all_joint_names for joints that are in controlled_joint_names, preserving all_joint_names order
+         self._controlled_joint_indices = [
+             idx for idx, joint_name in enumerate(self._all_joint_names) if joint_name in self._controlled_joint_names
