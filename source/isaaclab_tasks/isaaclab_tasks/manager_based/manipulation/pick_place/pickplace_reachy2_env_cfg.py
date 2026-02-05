@@ -385,14 +385,12 @@ class PickPlaceReachy2EnvCfg(ManagerBasedRLEnvCfg):
         
         # Try pre-converted URDF first
         if os.path.exists(preconverted_urdf):
-            print("+++++++++++++++++++++++++++++++++++")
             carb.log_info(f"Using pre-converted URDF: {preconverted_urdf}")
             self.actions.upper_body_ik.controller.urdf_path = preconverted_urdf
             self.actions.upper_body_ik.controller.mesh_path = usd_dir
             
         # Try USD conversion with error handling
         else:
-            print("------------------------------------")
             try:
                 carb.log_info("Attempting USD to URDF conversion...")
                 temp_urdf_output_path, temp_urdf_meshes_output_path = ControllerUtils.convert_usd_to_urdf(

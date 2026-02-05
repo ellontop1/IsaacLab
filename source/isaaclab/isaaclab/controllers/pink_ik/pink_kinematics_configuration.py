@@ -66,7 +66,17 @@ class PinkKinematicsConfiguration(Configuration):
         self.full_q = self.robot_wrapper.q0
 
         # import pdb; pdb.set_trace()
-        self._all_joint_names = self.full_model.names.tolist()[1:]
+        # self._all_joint_names = self.full_model.names.tolist()[1:]
+        self._all_joint_names = []
+
+        for i in range(1, len(self.full_model.names)):
+            if self.full_model.joints[i].nq > 0:
+                self._all_joint_names.append(self.full_model.names[i])
+
+        # controlled_joint_indices: indices in all_joint_names for joints that are in controlled_joint_names, preserving all_joint_names order
+        self._controlled_joint_indices = [
+            idx for idx, joint_name in enumerate(self._all_joint_names) if joint_name in self._controlled_joint_names
+        ]
         # controlled_joint_indices: indices in all_joint_names for joints that are in controlled_joint_names,
         # preserving all_joint_names order
         self._controlled_joint_indices = [

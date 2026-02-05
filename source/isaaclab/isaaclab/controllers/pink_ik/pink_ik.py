@@ -155,9 +155,11 @@ class PinkIKController:
         self.isaac_lab_to_pink_ordering = np.array(
             [isaac_lab_joint_names.index(pink_joint) for pink_joint in pink_joint_names]
         )
-        self.pink_to_isaac_lab_ordering = np.array(
-            [pink_joint_names.index(isaac_lab_joint) for isaac_lab_joint in isaac_lab_joint_names]
-        )
+        # self.pink_to_isaac_lab_ordering = np.array(
+        #     [pink_joint_names.index(isaac_lab_joint) for isaac_lab_joint in isaac_lab_joint_names]
+        # )
+        self.pink_to_isaac_lab_ordering = np.array(    
+            [pink_joint_names.index(isaac_lab_joint) for isaac_lab_joint in isaac_lab_joint_names if isaac_lab_joint in pink_joint_names])
         # Create reordering arrays for controlled joints only
         pink_controlled_joint_names = self.pink_configuration.controlled_joint_names_pinocchio_order
         isaac_lab_controlled_joint_names = self.cfg.joint_names

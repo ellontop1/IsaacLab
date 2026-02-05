@@ -49,8 +49,10 @@ def load_test_config(env_name):
         config_file = "pink_ik_g1_test_configs.json"
     elif "GR1" in env_name:
         config_file = "pink_ik_gr1_test_configs.json"
+    elif "Reachy2" in env_name:
+        config_file = "pink_ik_reachy2_test_configs.json"
     else:
-        raise ValueError(f"Unknown environment type in {env_name}. Expected G1 or GR1.")
+        raise ValueError(f"Unknown environment type in {env_name}. Expected G1, GR1, or Reachy2.")
 
     config_path = Path(__file__).parent / "test_ik_configs" / config_file
     with open(config_path) as f:
